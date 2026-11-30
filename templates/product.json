@@ -15,7 +15,7 @@
         "chip_1": {
           "type": "chip",
           "settings": {
-            "icon": "vet",
+            "icon": "medshield",
             "text": "Vet recommended",
             "detail": "Built on the actives vets use most"
           }
@@ -23,7 +23,7 @@
         "chip_2": {
           "type": "chip",
           "settings": {
-            "icon": "chew",
+            "icon": "treat",
             "text": "Pork flavor",
             "detail": "Taken like a treat"
           }
@@ -31,7 +31,7 @@
         "chip_3": {
           "type": "chip",
           "settings": {
-            "icon": "joint",
+            "icon": "kneejoint",
             "text": "Hips, knees, elbows",
             "detail": "Support for every major joint"
           }
