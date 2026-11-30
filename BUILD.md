@@ -205,3 +205,9 @@ Status: todo, built, PR open, merged.
 ## Product page (Nov 26)
 - Opens with One time purchase selected (product template setting "Start with the subscription selected" off). PR #5.
 - Add to cart and the sticky "Get Vuffi" button use the picked jar gradient. PR #6. Both live.
+
+## Nov 29
+- Scroll story switched off on the home page (templates/index.json "disabled": true). PR #8.
+- Product benefit icons: medshield, treat, kneejoint on a pale lime disc. PR #8.
+- Luxury gradient on every primary button and the cart checkout button, hero excluded (vuffi-base.css). PR #8.
+- Black Friday Extended: 15% off everything until Dec 4 11:59 pm ET. Shopify discount set to 15.01% so theme prices match checkout ($33.99 / $67.98 one time, $28.89 / $57.78 first subscription box). Old 25% first box and 10% one time discounts deactivated. PR #9.

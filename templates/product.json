@@ -85,10 +85,10 @@
       "settings": {
         "default_subscribe": false,
         "eyebrow": "",
-        "deal_one_percent": 15,
-        "deal_sub_percent": 15,
-        "deal_one_exact": "15.01",
-        "deal_sub_exact": "15.01",
+        "deal_one_percent": 0,
+        "deal_sub_percent": 0,
+        "deal_one_exact": "0",
+        "deal_sub_exact": "0",
         "deal_end": "2026-12-04T23:59:00-05:00",
         "deal_label": "Extended sale ends in",
         "sticker_text": "off everything"
