@@ -136,6 +136,7 @@
     },
     "story": {
       "type": "vuffi-scroll-story",
+      "disabled": true,
       "blocks": {
         "line_1": {
           "type": "line",

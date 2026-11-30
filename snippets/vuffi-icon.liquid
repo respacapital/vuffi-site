@@ -2,7 +2,7 @@
   Vuffi line icons, drawn in code so they stay sharp and follow the section colors.
   The accent detail of each icon takes the section accent (green on light, lime on dark).
 
-  @param {string} name - paw, shield, truck, refresh, tag, vet, cushion, crystal, drop, shell, molecule, heart, clock, check, cross, plus, arrow, star, calendar, scale, chew, bone, spark, lock, box, leaf, joint, smile
+  @param {string} name - paw, shield, truck, refresh, tag, vet, cushion, crystal, drop, shell, molecule, heart, clock, check, cross, plus, arrow, star, calendar, scale, chew, bone, spark, lock, box, leaf, joint, smile, medshield, treat, kneejoint
   @param {string} [class] - Extra classes
 {% enddoc %}
 <svg class="vuffi-icon {{ class }}" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
@@ -63,6 +63,12 @@
       <path d="M11 3.5v7.5c0 1.6-1.6 2.5-1.6 4.4 0 2.6 2.9 3.6 6.6 3.6s6.6-1 6.6-3.6c0-1.9-1.6-2.8-1.6-4.4V3.5"/><path d="M11 28.5v-4c0-1.2 2-1.6 5-1.6s5 .4 5 1.6v4"/><path class="a" d="M9.5 20.8c2 .9 4.3 1.3 6.5 1.3s4.5-.4 6.5-1.3"/>
     {%- when 'smile' -%}
       <circle cx="16" cy="16" r="12"/><path class="a" d="M11 18.5a6 6 0 0 0 10 0"/><path d="M12 12.5h.01M20 12.5h.01"/>
+    {%- when 'medshield' -%}
+      <path d="M16 3.5 6.5 7v8.2c0 6 4 10.6 9.5 12.8 5.5-2.2 9.5-6.8 9.5-12.8V7L16 3.5Z"/><path class="a" d="M16 10.5v9M11.5 15h9"/>
+    {%- when 'treat' -%}
+      <path d="M9.5 16.5H22.5A3 3 0 1 1 25.5 19A3 3 0 1 1 22.5 21.5H9.5A3 3 0 1 1 6.5 19A3 3 0 1 1 9.5 16.5Z"/><path class="a" d="M12 11.5c-1-1.2-1-2.6 0-3.8M16 11.5c-1-1.2-1-2.6 0-3.8M20 11.5c-1-1.2-1-2.6 0-3.8"/>
+    {%- when 'kneejoint' -%}
+      <rect x="11.2" y="2.5" width="5" height="10.5" rx="2.5" transform="rotate(-22 13.7 7.75)"/><rect x="13" y="19.5" width="5" height="10" rx="2.5" transform="rotate(18 15.5 24.5)"/><circle class="a" cx="15.4" cy="16.1" r="3.1"/><path class="a" d="M22 12.5a6.5 6.5 0 0 1 0 7.5M9 12.5a6.5 6.5 0 0 0 0 7.5"/>
     {%- else -%}
       <circle class="a" cx="16" cy="16" r="5"/>
   {%- endcase -%}

@@ -602,26 +602,24 @@
     border-left: 1px solid var(--vuffi-line);
   }
 
+  /* Benefit icons: green line drawing on a pale lime disc, kept apart from the dark green buttons */
   .vuffi-pdp__proof-seal {
+    --vuffi-accent: color-mix(in srgb, var(--vuffi-lime) 55%, var(--vuffi-green));
     display: grid;
     place-items: center;
-    width: 42px;
-    height: 42px;
+    width: 46px;
+    height: 46px;
     margin-bottom: 6px;
     border-radius: 50%;
-    background:
-      radial-gradient(120% 120% at 20% 10%, rgb(255 255 255 / 0.18), transparent 55%),
-      linear-gradient(145deg, color-mix(in srgb, var(--vuffi-green) 86%, #ffffff), var(--vuffi-green) 50%, color-mix(in srgb, var(--vuffi-green) 72%, #000000));
-    color: var(--vuffi-lime);
-    box-shadow:
-      0 6px 16px color-mix(in srgb, var(--vuffi-green) 28%, transparent),
-      inset 0 0 0 4px rgb(255 255 255 / 0.06);
+    background: color-mix(in srgb, var(--vuffi-lime) 22%, #ffffff);
+    border: 1px solid color-mix(in srgb, var(--vuffi-green) 14%, transparent);
+    color: var(--vuffi-green);
   }
 
   .vuffi-pdp__proof-seal .vuffi-icon,
   .vuffi-pdp__proof-seal svg {
-    width: 20px;
-    height: 20px;
+    width: 26px;
+    height: 26px;
   }
 
   .vuffi-pdp__proof-title {
@@ -717,10 +715,8 @@
     pointer-events: none;
   }
 
-  /* Picked jar option and the buy buttons: bottle green with a soft light from the top corner and white words */
-  .vuffi-pdp__size:has(input:checked),
-  .vuffi-pdp .vuffi-pdp__submit.vuffi-btn--primary,
-  .vuffi-pdp .vuffi-pdp__sticky .vuffi-btn--primary {
+  /* Picked jar option: bottle green with a soft light from the top corner and white words (buy buttons get it from vuffi-base.css) */
+  .vuffi-pdp__size:has(input:checked) {
     border-color: transparent;
     background:
       radial-gradient(120% 160% at 0% 0%, rgb(255 255 255 / 0.16), transparent 55%),
@@ -1396,6 +1392,9 @@
           "id": "icon",
           "label": "Icon",
           "options": [
+            { "value": "medshield", "label": "Shield with cross" },
+            { "value": "treat", "label": "Treat" },
+            { "value": "kneejoint", "label": "Moving joint" },
             { "value": "vet", "label": "Stethoscope" },
             { "value": "chew", "label": "Soft chew" },
             { "value": "paw", "label": "Paw" },
@@ -1403,7 +1402,7 @@
             { "value": "joint", "label": "Joint" },
             { "value": "heart", "label": "Heart" }
           ],
-          "default": "vet"
+          "default": "medshield"
         },
         {
           "type": "text",
@@ -1447,8 +1446,8 @@
     {
       "name": "Vuffi product",
       "blocks": [
-        { "type": "chip", "settings": { "icon": "vet", "text": "Vet recommended", "detail": "Built on the actives vets use most" } },
-        { "type": "chip", "settings": { "icon": "chew", "text": "Pork flavor", "detail": "Taken like a treat" } },
+        { "type": "chip", "settings": { "icon": "medshield", "text": "Vet recommended", "detail": "Built on the actives vets use most" } },
+        { "type": "chip", "settings": { "icon": "treat", "text": "Pork flavor", "detail": "Taken like a treat" } },
         { "type": "tab", "settings": { "title": "Description", "use_description": true } }
       ]
     }

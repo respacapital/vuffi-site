@@ -262,6 +262,29 @@
   border-color: var(--vuffi-lime);
 }
 
+/* Luxury primary: bottle green with a soft light from the top corner and white words.
+   Every primary button and the cart checkout button use it; the hero keeps its own look. */
+.vuffi-btn--primary:not(.vuffi-hero *),
+.cart__checkout-button.button {
+  --btn-sweep: var(--vuffi-ink);
+  background:
+    radial-gradient(120% 160% at 0% 0%, rgb(255 255 255 / 0.16), transparent 55%),
+    linear-gradient(140deg, color-mix(in srgb, var(--vuffi-green) 86%, #ffffff) 0%, var(--vuffi-green) 50%, color-mix(in srgb, var(--vuffi-green) 70%, #000000) 100%);
+  color: #ffffff;
+  border-color: transparent;
+  box-shadow:
+    0 12px 28px color-mix(in srgb, var(--vuffi-green) 30%, transparent),
+    inset 0 1px 0 rgb(255 255 255 / 0.14);
+}
+
+[data-tone='dark'] .vuffi-btn--primary:not(.vuffi-hero *) {
+  --btn-sweep: #ffffff;
+  border-color: rgb(255 255 255 / 0.16);
+  box-shadow:
+    0 12px 28px rgb(0 0 0 / 0.35),
+    inset 0 1px 0 rgb(255 255 255 / 0.14);
+}
+
 @media (hover: hover) {
   .vuffi-btn:hover::before {
     transform: translateY(0);
