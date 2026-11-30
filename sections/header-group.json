@@ -14,7 +14,9 @@
     "vuffi_site_styles": {
       "type": "vuffi-site-styles",
       "settings": {
-        "enable_motion": true
+        "enable_motion": true,
+        "cart_countdown_label": "Extended sale ends in",
+        "cart_countdown_end": "2026-12-04T23:59:00-05:00"
       }
     },
     "header_section": {
@@ -83,8 +85,9 @@
       "settings": {
         "link": "shopify://products/hip-and-joint-soft-chews",
         "background_color": "#141A17",
-        "text": "Black Friday: 25% off everything",
-        "mobile_text": "Black Friday: 25% off"
+        "text": "Black Friday Extended: 15% off everything",
+        "mobile_text": "Black Friday Extended: 15% off",
+        "countdown_end": "2026-12-04T23:59:00-05:00"
       }
     }
   },
