@@ -77,12 +77,17 @@ class VuffiBuy extends HTMLElement {
     const subNow = sub != null && live ? off(sub, this.dealSub) : sub;
     const oneNow = live && this.dealOne > 0 ? off(variant.price, this.dealOne) : variant.price;
 
+    /* A compare at price from Shopify is the crossed out price; without one, the regular price is */
+    const hasCompare = variant.compare != null && variant.compare > variant.price;
+    const was = hasCompare ? variant.compare : variant.price;
+
     this.setText('[data-price="sub"]', subNow != null ? formatMoney(subNow, this.format) : '');
-    this.setText('[data-was="sub"]', formatMoney(variant.price, this.format));
+    this.setText('[data-was="sub"]', formatMoney(was, this.format));
     this.setText('[data-then]', sub != null ? formatMoney(sub, this.format) : '');
     this.setText('[data-price="one"]', formatMoney(oneNow, this.format));
-    this.setText('[data-was="one"]', formatMoney(variant.price, this.format));
-    if (!live) this.querySelectorAll('[data-deal-line], [data-was="one"]').forEach((el) => (el.hidden = true));
+    this.setText('[data-was="one"]', formatMoney(was, this.format));
+    this.querySelectorAll('[data-was="one"]').forEach((el) => (el.hidden = !(hasCompare || (live && this.dealOne > 0))));
+    if (!live || !(this.dealSub > 0)) this.querySelectorAll('[data-deal-line]').forEach((el) => (el.hidden = true));
 
     const isSub = this.mode === 'sub' && this.data.planId;
     this.planInput.value = isSub ? this.data.planId : '';

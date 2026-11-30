@@ -52,7 +52,7 @@
         "button2_link": "/pages/ingredients",
         "padding_top": 40,
         "padding_bottom": 64,
-        "badge_text": "Black Friday Extended: 15% off everything",
+        "badge_text": "Black Friday Extended: 35% off everything",
         "countdown_end": "2026-12-04T23:59:00-05:00"
       }
     },
@@ -503,7 +503,8 @@
         "button_link": "/products/hip-and-joint-soft-chews",
         "background_color": "#F3F2EE",
         "deal_percent": 15,
-        "deal_exact": "15.01"
+        "deal_exact": "0",
+        "sticker_text": "off when you subscribe"
       }
     },
     "guarantee": {
@@ -542,7 +543,7 @@
           "type": "question",
           "settings": {
             "question": "How does the subscription work?",
-            "answer": "<p>Choose Subscribe and save to get 15% off every jar, shipped every month. Skip, change or cancel anytime from your account. During Black Friday Extended, everything is 15% off, including your first subscription box.</p>"
+            "answer": "<p>Choose Subscribe and save to get 15% off every jar, shipped every month. Skip, change or cancel anytime from your account. During Black Friday Extended, everything is 35% off, and subscribing takes another 15% off every box.</p>"
           }
         }
       },
@@ -566,8 +567,8 @@
         "image": "shopify://shop_images/vuffi-v5-bf-banner.jpg",
         "button_link": "/products/hip-and-joint-soft-chews",
         "background_color": "#0E3B2C",
-        "text": "<p>15% off everything until December 4, subscriptions included. One chew a day, free shipping and 90 days to love it.</p>",
-        "button_label": "Claim 15% off",
+        "text": "<p>35% off everything until December 4. Subscribe and save another 15%. One chew a day, free shipping and 90 days to love it.</p>",
+        "button_label": "Claim 35% off",
         "countdown_end": "2026-12-04T23:59:00-05:00"
       }
     },

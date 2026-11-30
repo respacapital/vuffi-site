@@ -23,6 +23,13 @@
   endif
 
   assign one_price = current.price
+  # A compare at price set in Shopify is shown crossed out and drives the sticker percent
+  assign one_was = one_price
+  assign has_compare = false
+  if current.compare_at_price > current.price
+    assign one_was = current.compare_at_price
+    assign has_compare = true
+  endif
   assign sub_price = nil
   if plan
     for allocation in current.selling_plan_allocations
@@ -90,12 +97,18 @@
           {%- endfor -%}
         </ul>
       {%- endif -%}
-      {%- if deal_live and section.settings.sticker_text != blank -%}
+      {%- if has_compare or deal_live -%}{%- if section.settings.sticker_text != blank -%}
+        {%- liquid
+          assign sticker_percent = section.settings.deal_sub_percent
+          if has_compare
+            assign sticker_percent = one_was | minus: one_price | times: 100.0 | divided_by: one_was | round
+          endif
+        -%}
         <div class="vuffi-pdp__sticker" aria-hidden="true">
-          <span>{{ section.settings.deal_sub_percent }}%</span>
+          <span>{{ sticker_percent }}%</span>
           <small>{{ section.settings.sticker_text }}</small>
         </div>
-      {%- endif -%}
+      {%- endif -%}{%- endif -%}
       <p class="vuffi-pdp__count vuffi-num" aria-hidden="true">
         <span data-slide-index>1</span> / {{ slide_total }}
       </p>
@@ -155,7 +168,7 @@
                     endfor
                   endif
                 -%}
-                {"id": {{ variant.id }}, "title": {{ variant.title | json }}, "price": {{ variant.price }}, "sub": {% if v_sub %}{{ v_sub }}{% else %}null{% endif %}, "available": {{ variant.available }}}{% unless forloop.last %},{% endunless %}
+                {"id": {{ variant.id }}, "title": {{ variant.title | json }}, "price": {{ variant.price }}, "compare": {% if variant.compare_at_price > variant.price %}{{ variant.compare_at_price }}{% else %}null{% endif %}, "sub": {% if v_sub %}{{ v_sub }}{% else %}null{% endif %}, "available": {{ variant.available }}}{% unless forloop.last %},{% endunless %}
               {%- endfor -%}
             ]
           }
@@ -261,11 +274,11 @@
                     <span class="vuffi-pdp__price vuffi-num" data-price="sub">
                       {%- if deal_live -%}{{ sub_deal | money }}{%- else -%}{{ sub_price | money }}{%- endif -%}
                     </span>
-                    <s class="vuffi-pdp__was vuffi-num" data-was="sub">{{ one_price | money }}</s>
+                    <s class="vuffi-pdp__was vuffi-num" data-was="sub">{{ one_was | money }}</s>
                   </span>
                 </span>
                 <span class="vuffi-pdp__mode-body">
-                  {%- if deal_live -%}
+                  {%- if deal_live and sub_exact > 0 -%}
                     <span class="vuffi-pdp__deal-line" data-deal-line>
                       {%- liquid
                         assign then_money = sub_price | money
@@ -293,9 +306,13 @@
                   <span class="vuffi-pdp__price vuffi-num" data-price="one">
                     {%- if deal_live and section.settings.deal_one_percent > 0 -%}{{ one_deal | money }}{%- else -%}{{ one_price | money }}{%- endif -%}
                   </span>
-                  {%- if deal_live and section.settings.deal_one_percent > 0 -%}
-                    <s class="vuffi-pdp__was vuffi-num" data-was="one">{{ one_price | money }}</s>
-                  {%- endif -%}
+                  {%- liquid
+                    assign show_one_was = has_compare
+                    if deal_live and section.settings.deal_one_percent > 0
+                      assign show_one_was = true
+                    endif
+                  -%}
+                  <s class="vuffi-pdp__was vuffi-num" data-was="one"{% unless show_one_was %} hidden{% endunless %}>{{ one_was | money }}</s>
                 </span>
               </span>
             </label>

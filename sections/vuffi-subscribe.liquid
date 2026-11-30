@@ -9,6 +9,10 @@
   if product != blank
     assign variant = product.selected_or_first_available_variant
     assign one_time_price = variant.price
+    # A compare at price set in Shopify is shown first, crossed out, and drives the sticker
+    if variant.compare_at_price > variant.price
+      assign compare_price = variant.compare_at_price
+    endif
     assign allocation = variant.selling_plan_allocations | first
     if allocation
       assign sub_price = allocation.price
@@ -18,10 +22,14 @@
     assign saving = one_time_price | times: section.settings.subscribe_percent | divided_by: 100.0 | round
     assign sub_price = one_time_price | minus: saving
   endif
-  if sub_price != nil
-    assign deal_exact = section.settings.deal_exact | default: section.settings.deal_percent | plus: 0
+  assign deal_exact = section.settings.deal_exact | default: section.settings.deal_percent | plus: 0
+  if sub_price != nil and deal_exact > 0
     assign deal_off = sub_price | times: deal_exact | divided_by: 100.0 | floor
     assign deal_price = sub_price | minus: deal_off
+  endif
+  assign sticker_percent = section.settings.deal_percent
+  if compare_price != nil and sub_price != nil
+    assign sticker_percent = compare_price | minus: sub_price | times: 100.0 | divided_by: compare_price | round
   endif
 -%}
 {%- render 'vuffi-section-style', section: section -%}
@@ -37,9 +45,17 @@
           size: '1800 x 2250',
           sizes: '(min-width: 990px) 50vw, 100vw'
         -%}
-        {%- if section.settings.show_deal and deal_price -%}
+        {%- liquid
+          assign show_sticker = false
+          if section.settings.show_deal
+            if deal_price or compare_price
+              assign show_sticker = true
+            endif
+          endif
+        -%}
+        {%- if show_sticker -%}
           <div class="vuffi-sub__sticker" aria-hidden="true">
-            <span>{{ section.settings.deal_percent }}%</span>
+            <span>{{ sticker_percent }}%</span>
             <small>{{ section.settings.sticker_text }}</small>
           </div>
         {%- endif -%}
@@ -67,10 +83,21 @@
 
         {%- if one_time_price != nil -%}
           <div class="vuffi-sub__prices">
-            <div class="vuffi-sub__price vuffi-sub__price--was">
-              <span class="vuffi-sub__price-label">{{ section.settings.one_time_label }}</span>
-              <span class="vuffi-sub__price-value vuffi-num">{{ one_time_price | money }}</span>
-            </div>
+            {%- if compare_price != nil -%}
+              <div class="vuffi-sub__price vuffi-sub__price--was">
+                <span class="vuffi-sub__price-label">{{ section.settings.compare_label }}</span>
+                <span class="vuffi-sub__price-value vuffi-num">{{ compare_price | money }}</span>
+              </div>
+              <div class="vuffi-sub__price">
+                <span class="vuffi-sub__price-label">{{ section.settings.one_time_label }}</span>
+                <span class="vuffi-sub__price-value vuffi-num">{{ one_time_price | money }}</span>
+              </div>
+            {%- else -%}
+              <div class="vuffi-sub__price vuffi-sub__price--was">
+                <span class="vuffi-sub__price-label">{{ section.settings.one_time_label }}</span>
+                <span class="vuffi-sub__price-value vuffi-num">{{ one_time_price | money }}</span>
+              </div>
+            {%- endif -%}
             <div class="vuffi-sub__price vuffi-sub__price--best">
               <span class="vuffi-sub__price-label">{{ section.settings.subscribe_label }}</span>
               <span class="vuffi-sub__price-value vuffi-num">{{ sub_price | money }}</span>
@@ -385,6 +412,13 @@
       "id": "deal_label",
       "label": "Launch deal label",
       "default": "Black Friday first box"
+    },
+    {
+      "type": "text",
+      "id": "compare_label",
+      "label": "Label for the crossed out price",
+      "info": "Shown when the product has a compare at price in Shopify.",
+      "default": "Usually"
     },
     {
       "type": "text",
