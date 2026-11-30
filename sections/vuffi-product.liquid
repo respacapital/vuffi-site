@@ -104,10 +104,12 @@
             assign sticker_percent = one_was | minus: one_price | times: 100.0 | divided_by: one_was | round
           endif
         -%}
+        {%- if sticker_percent > 0 -%}
         <div class="vuffi-pdp__sticker" aria-hidden="true">
           <span>{{ sticker_percent }}%</span>
           <small>{{ section.settings.sticker_text }}</small>
         </div>
+        {%- endif -%}
       {%- endif -%}{%- endif -%}
       <p class="vuffi-pdp__count vuffi-num" aria-hidden="true">
         <span data-slide-index>1</span> / {{ slide_total }}
