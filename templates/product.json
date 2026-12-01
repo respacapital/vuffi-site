@@ -220,7 +220,7 @@
       "block_order": ["review_jr", "review_moves", "review_gobbled", "review_packaged"],
       "settings": {
         "heading": "What owners <em>notice.</em>",
-        "text": "<p>Reviews of our exact formula from owners who bought it at other retailers.</p>",
+        "text": "<p>Reviews of our formula from other retailers.</p>",
         "show_judgeme": true,
         "background_color": "#FFFFFF"
       }
