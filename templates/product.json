@@ -183,7 +183,7 @@
             "text": "I spent hundreds on treatment for my dog limping on her back leg. After 12 weeks on this hip and joint supplement, she is walking normally. I tried YuMOVE and many similar products, even laser treatment. I couldn't recommend these chews enough.",
             "name": "Jennifer R.",
             "date": "Nov 26, 2026",
-            "source": "Bought the same formula at another store"
+            "source": ""
           }
         },
         "review_moves": {
@@ -193,7 +193,7 @@
             "text": "After several days of use, I've noticed my dog moves more easily and seems more comfortable walking and playing.",
             "name": "Megan T.",
             "date": "Aug 27, 2026",
-            "source": "Bought the same formula at another store"
+            "source": ""
           }
         },
         "review_gobbled": {
@@ -203,7 +203,7 @@
             "text": "It comes in a nice size container with a good portion. At first my dog sniffed it and wasn't sure if she liked it, but then she ate it up. Now every time I give her one, she gobbles it up. Definitely a thumbs up from me and my dog.",
             "name": "Laura P.",
             "date": "Sep 1, 2026",
-            "source": "Bought the same formula at another store"
+            "source": ""
           }
         },
         "review_packaged": {
@@ -213,14 +213,14 @@
             "text": "Thank you very much. It was well packaged and the dogs like it. We'll see how it works.",
             "name": "Chris D.",
             "date": "Oct 23, 2026",
-            "source": "Bought the same formula at another store"
+            "source": ""
           }
         }
       },
       "block_order": ["review_jr", "review_moves", "review_gobbled", "review_packaged"],
       "settings": {
         "heading": "What owners <em>notice.</em>",
-        "text": "<p>What dog owners say about this exact formula.</p>",
+        "text": "<p>Reviews of our exact formula from owners who bought it at other retailers.</p>",
         "show_judgeme": true,
         "background_color": "#FFFFFF"
       }
