@@ -176,16 +176,41 @@
           }
         </script>
 
-        {%- if section.settings.eyebrow != blank -%}
-          <p class="vuffi-eyebrow">{{ section.settings.eyebrow }}</p>
-        {%- endif -%}
-        <h1 class="vuffi-h2 vuffi-pdp__title">{{ product.title }}</h1>
         {%- liquid
           assign review_count = product.metafields.reviews.rating_count.value | default: 0
           if review_count == 0
             assign review_count = product.metafields.judgeme.review_widget_data.value.number_of_reviews | default: 0
           endif
+
+          # Star line from the review cards, used until Judge.me has its own reviews
+          assign stars_score = section.settings.stars_score | strip
+          assign stars_count = section.settings.stars_count | strip
+          assign show_stars = false
+          if review_count == 0 and stars_score != blank and stars_count != blank
+            assign show_stars = true
+          endif
+          assign stars_filled = stars_score | plus: 0.0 | round
         -%}
+        {%- capture stars_line -%}
+          {%- if show_stars -%}
+            <a class="vuffi-pdp__stars vuffi-pdp__stars--{{ section.settings.stars_position }}" href="#reviews">
+              <span class="vuffi-pdp__stars-icons" role="img" aria-label="{{ stars_score | escape }} {{ section.settings.stars_aria | escape }}">
+                {%- for i in (1..5) -%}
+                  <svg class="{% if i > stars_filled %}is-off{% endif %}" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="m10 1.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>
+                {%- endfor -%}
+              </span>
+              <span class="vuffi-pdp__stars-score">{{ stars_score | escape }}</span>
+              <span class="vuffi-pdp__stars-count">{{ stars_count | escape }}</span>
+            </a>
+          {%- endif -%}
+        {%- endcapture -%}
+
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="vuffi-eyebrow">{{ section.settings.eyebrow }}</p>
+        {%- endif -%}
+        {%- if section.settings.stars_position == 'above' -%}{{ stars_line }}{%- endif -%}
+        <h1 class="vuffi-h2 vuffi-pdp__title">{{ product.title }}</h1>
+        {%- if section.settings.stars_position == 'below' -%}{{ stars_line }}{%- endif -%}
         {%- if section.settings.show_rating and review_count > 0 -%}
           {%- comment -%} Judge.me Star Rating Badge (Judge.me's own code), shown once the first review arrives {%- endcomment -%}
           <div class="vuffi-pdp__rating">
@@ -579,6 +604,57 @@
 
   .vuffi-pdp__rating .jdgm-star {
     color: var(--vuffi-accent) !important;
+  }
+
+  /* Star line from the review cards; links down to the reviews */
+  .vuffi-pdp__stars {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 8px;
+    width: fit-content;
+    color: inherit;
+    font-size: 14px;
+    line-height: 1.2;
+    text-decoration: none;
+  }
+
+  .vuffi-pdp__stars--above {
+    margin-bottom: -6px;
+  }
+
+  .vuffi-pdp__stars--below {
+    margin-top: -6px;
+  }
+
+  .vuffi-pdp__stars-icons {
+    display: inline-flex;
+    gap: 2px;
+    color: var(--vuffi-accent);
+  }
+
+  .vuffi-pdp__stars-icons svg {
+    width: 17px;
+    height: 17px;
+    fill: currentColor;
+  }
+
+  .vuffi-pdp__stars-icons svg.is-off {
+    opacity: 0.22;
+  }
+
+  .vuffi-pdp__stars-score {
+    font-weight: 600;
+  }
+
+  .vuffi-pdp__stars-count {
+    color: var(--color-foreground-muted);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .vuffi-pdp__stars:hover .vuffi-pdp__stars-count {
+    color: inherit;
   }
 
   .vuffi-pdp__app {
@@ -1147,6 +1223,42 @@
       "label": "Show the Judge.me star rating under the name",
       "default": true,
       "info": "Needs Judge.me turned on in Theme settings > App embeds. Hidden until the first review."
+    },
+    {
+      "type": "header",
+      "content": "Star line from the review cards"
+    },
+    {
+      "type": "paragraph",
+      "content": "Shows while Judge.me has no reviews. Match these to the review cards in the Vuffi reviews section. Clicking it scrolls to the reviews."
+    },
+    {
+      "type": "text",
+      "id": "stars_score",
+      "label": "Average stars",
+      "info": "For example 5.0. Leave empty to hide."
+    },
+    {
+      "type": "text",
+      "id": "stars_count",
+      "label": "Number of reviews",
+      "info": "Shown after the stars, for example 4 reviews."
+    },
+    {
+      "type": "select",
+      "id": "stars_position",
+      "label": "Position",
+      "options": [
+        { "value": "above", "label": "Above the name" },
+        { "value": "below", "label": "Below the name" }
+      ],
+      "default": "above"
+    },
+    {
+      "type": "text",
+      "id": "stars_aria",
+      "label": "Star label for screen readers",
+      "default": "out of 5 stars"
     },
     {
       "type": "header",

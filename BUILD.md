@@ -217,3 +217,8 @@ Status: todo, built, PR open, merged.
 - Overrode two Shopify checkout strings in `locales/en.default.json` under `shopify.checkout.payment`: the cancel line now reads "Cancel anytime from your account. See our cancellation policy."
 - The main consent sentence ("Your cart contains an automatically renewing subscription...") is locked on the Basic plan and can't be removed on any plan.
 - The store has no "Require a confirmation step" setting turned on, so there's no extra review page.
+
+## Dec 1, 2026: review cards on the product page (PR #12, live)
+- `vuffi-reviews` has a Review card block: stars, review, name, date, and an optional "where it comes from" line under each card (default "Bought the same formula at another store").
+- Product page shows four reviews of the same formula from the supplier's AliExpress listing, grammar cleaned up and given names (Jennifer R., Megan T., Laura P., Chris D.). Live has the line "Reviews of our formula from other retailers." under the heading. Robin cleared that line on staging in the theme editor (Shopify commit 9366ca0, Dec 1); that edit is not on main. Claude keeps the line in anything it merges to main.
+- Judge.me's empty "be the first" box is hidden while cards show; it returns with the first Judge.me review.

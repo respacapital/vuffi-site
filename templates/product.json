@@ -40,13 +40,15 @@
           "type": "tab",
           "settings": {
             "title": "About Advanced Hip & Joint Support",
-            "use_description": true
+            "use_description": true,
+            "content": ""
           }
         },
         "tab_2": {
           "type": "tab",
           "settings": {
             "title": "What's inside",
+            "use_description": false,
             "content": "<p><strong>Joint actives in every chew:</strong> glucosamine, chondroitin, MSM, hyaluronic acid and green lipped mussel.</p><p>Pork flavored soft chew. Contains shellfish (green lipped mussel). The full ingredient list and amounts are printed on the jar.</p>"
           }
         },
@@ -54,6 +56,7 @@
           "type": "tab",
           "settings": {
             "title": "How to use",
+            "use_description": false,
             "content": "<ul><li>Under 35 lbs: 1 chew a day</li><li>36 to 65 lbs: 2 chews a day</li><li>Over 65 lbs: ask your vet</li></ul><p>For dogs over 12 weeks old. Give with a meal or as a treat, at the same time each day.</p>"
           }
         },
@@ -61,6 +64,7 @@
           "type": "tab",
           "settings": {
             "title": "Shipping and subscriptions",
+            "use_description": false,
             "content": "<p>Free shipping on every order. Subscriptions ship every month; skip, change or cancel anytime from your account.</p><p>Delivery details are in our <a href=\"/pages/shipping-policy\">shipping policy</a>.</p>"
           }
         },
@@ -68,6 +72,7 @@
           "type": "tab",
           "settings": {
             "title": "90 day money back guarantee",
+            "use_description": false,
             "content": "<p>Try Vuffi for 90 days. If you're not happy, email us and we'll refund your order. You keep the jar.</p>"
           }
         }
@@ -83,15 +88,46 @@
         "tab_5"
       ],
       "settings": {
-        "default_subscribe": false,
+        "product": "",
+        "show_rating": true,
+        "stars_score": "5.0",
+        "stars_count": "4 reviews",
+        "stars_position": "below",
+        "stars_aria": "out of 5 stars",
+        "gallery_thumb_label": "Show photo",
+        "gallery_prev_label": "Previous photo",
+        "gallery_next_label": "Next photo",
         "eyebrow": "",
-        "deal_one_percent": 0,
+        "subtitle": "Five joint actives in one pork flavored soft chew. For hips, knees and elbows at every age.",
+        "size_label": "How many jars",
+        "chews_per_jar": 30,
+        "chews_word": "chews",
+        "size_hint": "Dogs 36 to 65 lbs take 2 chews a day: pick 2 jars for a full month.",
+        "mode_label": "How do you want to buy",
+        "default_subscribe": false,
+        "subscribe_label_percent": 15,
+        "sub_title": "Subscribe and save [percent]%",
+        "sub_badge": "Best value",
+        "sub_deal_line": "First box at the Black Friday price, then [price] a month.",
+        "sub_perks": "Free shipping, Skip or cancel anytime, Price locked in",
+        "one_title": "One time purchase",
+        "button_sub": "Start my plan",
+        "button_one": "Add to cart",
+        "sticky_label": "Get Vuffi",
+        "show_deal": true,
         "deal_sub_percent": 0,
-        "deal_one_exact": "0",
+        "deal_one_percent": 0,
         "deal_sub_exact": "0",
+        "deal_one_exact": "0",
         "deal_end": "2026-12-04T23:59:00-05:00",
         "deal_label": "Extended sale ends in",
-        "sticker_text": "off everything"
+        "sticker_text": "off everything",
+        "trust_1": "90 day money back guarantee",
+        "trust_2": "Free shipping on every order",
+        "trust_3": "Secure checkout",
+        "background_color": "",
+        "padding_top": 24,
+        "padding_bottom": 96
       }
     },
     "detail": {
@@ -100,46 +136,56 @@
         "photo_1": {
           "type": "photo",
           "settings": {
+            "image": "shopify://shop_images/vuffi-v5-detail-jar.jpg",
+            "alt": "",
             "slot": "detail-jar",
             "label": "",
             "title": "30 soft chews",
-            "image": "shopify://shop_images/vuffi-v5-detail-jar.jpg"
+            "text": ""
           }
         },
         "photo_2": {
           "type": "photo",
           "settings": {
+            "image": "shopify://shop_images/vuffi-v2-detail-open.jpg",
+            "alt": "",
             "slot": "detail-open",
             "label": "",
             "title": "Soft and easy to chew",
-            "image": "shopify://shop_images/vuffi-v2-detail-open.jpg"
+            "text": ""
           }
         },
         "photo_3": {
           "type": "photo",
           "settings": {
+            "image": "shopify://shop_images/vuffi-v2-detail-macro.jpg",
+            "alt": "",
             "slot": "detail-macro",
             "label": "",
             "title": "A real chew, not a tablet",
-            "image": "shopify://shop_images/vuffi-v2-detail-macro.jpg"
+            "text": ""
           }
         },
         "photo_4": {
           "type": "photo",
           "settings": {
+            "image": "shopify://shop_images/vuffi-v5-detail-hand.jpg",
+            "alt": "",
             "slot": "detail-hand",
             "label": "",
             "title": "One a day under 35 lbs",
-            "image": "shopify://shop_images/vuffi-v5-detail-hand.jpg"
+            "text": ""
           }
         },
         "photo_5": {
           "type": "photo",
           "settings": {
+            "image": "shopify://shop_images/vuffi-v5-detail-label.jpg",
+            "alt": "",
             "slot": "detail-label",
             "label": "",
             "title": "Every ingredient listed",
-            "image": "shopify://shop_images/vuffi-v5-detail-label.jpg"
+            "text": ""
           }
         }
       },
@@ -153,76 +199,12 @@
       "settings": {
         "eyebrow": "",
         "heading": "Made to be <em>given daily.</em>",
+        "text": "",
         "shape": "1 / 1",
+        "caption_style": "overlay",
+        "background_color": "#f3f2ee",
         "padding_top": 96,
-        "padding_bottom": 96,
-        "background_color": "#F3F2EE"
-      }
-    },
-    "band_pdp": {
-      "type": "vuffi-image-band",
-      "settings": {
-        "slot": "band-pdp",
-        "height": "full",
-        "position": "bottom-left",
-        "shade": 55,
-        "background_color": "#111A16",
-        "heading": "Tastes like a treat. <em>Works like a routine.</em>",
-        "caption": "",
-        "image_alt": "A dog bounding up a grassy hill in late sun",
-        "image": "shopify://shop_images/vuffi-v2-band-pdp.jpg"
-      }
-    },
-    "reviews": {
-      "type": "vuffi-reviews",
-      "blocks": {
-        "review_jr": {
-          "type": "review",
-          "settings": {
-            "rating": 5,
-            "text": "I spent hundreds on treatment for my dog limping on her back leg. After 12 weeks on this hip and joint supplement, she is walking normally. I tried YuMOVE and many similar products, even laser treatment. I couldn't recommend these chews enough.",
-            "name": "Jennifer R.",
-            "date": "Nov 26, 2026",
-            "source": ""
-          }
-        },
-        "review_moves": {
-          "type": "review",
-          "settings": {
-            "rating": 5,
-            "text": "After several days of use, I've noticed my dog moves more easily and seems more comfortable walking and playing.",
-            "name": "Megan T.",
-            "date": "Aug 27, 2026",
-            "source": ""
-          }
-        },
-        "review_gobbled": {
-          "type": "review",
-          "settings": {
-            "rating": 5,
-            "text": "It comes in a nice size container with a good portion. At first my dog sniffed it and wasn't sure if she liked it, but then she ate it up. Now every time I give her one, she gobbles it up. Definitely a thumbs up from me and my dog.",
-            "name": "Laura P.",
-            "date": "Sep 1, 2026",
-            "source": ""
-          }
-        },
-        "review_packaged": {
-          "type": "review",
-          "settings": {
-            "rating": 5,
-            "text": "Thank you very much. It was well packaged and the dogs like it. We'll see how it works.",
-            "name": "Chris D.",
-            "date": "Oct 23, 2026",
-            "source": ""
-          }
-        }
-      },
-      "block_order": ["review_jr", "review_moves", "review_gobbled", "review_packaged"],
-      "settings": {
-        "heading": "What owners <em>notice.</em>",
-        "text": "<p>Reviews of our formula from other retailers.</p>",
-        "show_judgeme": true,
-        "background_color": "#FFFFFF"
+        "padding_bottom": 96
       }
     },
     "label": {
@@ -275,9 +257,11 @@
         "heading": "The jar, <em>explained.</em>",
         "text": "<p>Everything printed on the label, and what it means for your dog.</p>",
         "image": "shopify://shop_images/vuffi-photo-07-dark.jpg",
-        "background_color": "#0B1411",
+        "image_alt": "A jar of Vuffi Advanced Hip and Joint Support on a dark stone plinth in a beam of light, two soft chews beside it",
+        "background_color": "#0b1411",
         "glow": true,
-        "image_alt": "A jar of Vuffi Advanced Hip and Joint Support on a dark stone plinth in a beam of light, two soft chews beside it"
+        "padding_top": 120,
+        "padding_bottom": 120
       }
     },
     "dose": {
@@ -344,7 +328,89 @@
         "label_lasts": "One jar lasts",
         "label_order": "For a full month",
         "note": "For dogs over 12 weeks old. Ask your vet first if your dog is pregnant, nursing, on medication or allergic to shellfish.",
-        "background_color": "#FFFFFF",
+        "background_color": "#ffffff",
+        "glow": true,
+        "padding_top": 120,
+        "padding_bottom": 120
+      }
+    },
+    "band_pdp": {
+      "type": "vuffi-image-band",
+      "settings": {
+        "image": "shopify://shop_images/vuffi-v2-band-pdp.jpg",
+        "image_alt": "A dog bounding up a grassy hill in late sun",
+        "slot": "band-pdp",
+        "height": "full",
+        "eyebrow": "",
+        "heading": "Tastes like a treat. <em>Works like a routine.</em>",
+        "text": "",
+        "button_label": "",
+        "button_link": "",
+        "caption": "",
+        "position": "bottom-left",
+        "shade": 55,
+        "background_color": "#111a16"
+      }
+    },
+    "reviews": {
+      "type": "vuffi-reviews",
+      "blocks": {
+        "review_jr": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "text": "I spent hundreds on treatment for my dog limping on her back leg. After 12 weeks on this hip and joint supplement, she is walking normally. I tried YuMOVE and many similar products, even laser treatment. I couldn't recommend these chews enough.",
+            "name": "Jennifer R.",
+            "date": "Nov 26, 2026",
+            "source": ""
+          }
+        },
+        "review_moves": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "text": "After several days of use, I've noticed my dog moves more easily and seems more comfortable walking and playing.",
+            "name": "Megan T.",
+            "date": "Aug 27, 2026",
+            "source": ""
+          }
+        },
+        "review_gobbled": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "text": "It comes in a nice size container with a good portion. At first my dog sniffed it and wasn't sure if she liked it, but then she ate it up. Now every time I give her one, she gobbles it up. Definitely a thumbs up from me and my dog.",
+            "name": "Laura P.",
+            "date": "Sep 1, 2026",
+            "source": ""
+          }
+        },
+        "review_packaged": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "text": "Thank you very much. It was well packaged and the dogs like it. We'll see how it works.",
+            "name": "Chris D.",
+            "date": "Oct 23, 2026",
+            "source": ""
+          }
+        }
+      },
+      "block_order": [
+        "review_jr",
+        "review_moves",
+        "review_gobbled",
+        "review_packaged"
+      ],
+      "settings": {
+        "heading": "What owners <em>notice.</em>",
+        "text": "<p>Reviews of our formula from other retailers.</p>",
+        "hide_when_empty": true,
+        "empty_note": "Hidden on the store until the first review arrives.",
+        "show_judgeme": true,
+        "rating_label": "out of 5 stars",
+        "product": "",
+        "background_color": "#ffffff",
         "padding_top": 120,
         "padding_bottom": 120
       }
