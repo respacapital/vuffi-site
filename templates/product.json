@@ -175,9 +175,52 @@
     },
     "reviews": {
       "type": "vuffi-reviews",
+      "blocks": {
+        "review_jr": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "text": "I spent hundreds on treatment or my dog limpingon back leg. After 12 weeks on advanced dog hip and joint supplement she is walking normally. I tried you move and many similar even lazer treatment .i couldn't recommend this chew enough",
+            "name": "J***r",
+            "date": "Nov 26, 2026",
+            "source": "Bought the same formula at another store"
+          }
+        },
+        "review_moves": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "text": "After several days of use, i have noticed that it moves more easily and seems more comfortable when walking and playing.",
+            "name": "Anonymous",
+            "date": "Aug 27, 2026",
+            "source": "Bought the same formula at another store"
+          }
+        },
+        "review_gobbled": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "text": "It comes in a nice size container and good portion, at first my dog sniffed and wasn't sure if she liked it but then she ate it up. so every time i give her them she gobbled them up so definitely a thumbs up for and my dog.",
+            "name": "Anonymous",
+            "date": "Sep 1, 2026",
+            "source": "Bought the same formula at another store"
+          }
+        },
+        "review_packaged": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "text": "Thank you very much, it was well packaged, the dogs like it, we'll see how it works.",
+            "name": "Anonymous",
+            "date": "Oct 23, 2026",
+            "source": "Bought the same formula at another store"
+          }
+        }
+      },
+      "block_order": ["review_jr", "review_moves", "review_gobbled", "review_packaged"],
       "settings": {
         "heading": "What owners <em>notice.</em>",
-        "text": "<p>Reviews from people who bought Vuffi for their own dog.</p>",
+        "text": "<p>What dog owners say about this exact formula.</p>",
         "show_judgeme": true,
         "background_color": "#FFFFFF"
       }

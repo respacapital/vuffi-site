@@ -6,11 +6,29 @@
   assign review_product = product | default: section.settings.product
 
   # Count the reviews Judge.me has for this product (standard reviews metafield, then Judge.me's own data)
-  assign review_count = 0
+  assign jdgm_count = 0
   if review_product != blank
-    assign review_count = review_product.metafields.reviews.rating_count.value | default: 0
-    if review_count == 0
-      assign review_count = review_product.metafields.judgeme.review_widget_data.value.number_of_reviews | default: 0
+    assign jdgm_count = review_product.metafields.reviews.rating_count.value | default: 0
+    if jdgm_count == 0
+      assign jdgm_count = review_product.metafields.judgeme.review_widget_data.value.number_of_reviews | default: 0
+    endif
+  endif
+
+  # Review cards added in the editor
+  assign card_count = 0
+  for block in section.blocks
+    if block.type == 'review'
+      assign card_count = card_count | plus: 1
+    endif
+  endfor
+  assign review_count = jdgm_count | plus: card_count
+
+  # Judge.me's empty "be the first" box would sit under the cards, so it waits for its first review
+  assign show_jdgm = false
+  if section.settings.show_judgeme and review_product != blank
+    assign show_jdgm = true
+    if jdgm_count == 0 and card_count > 0
+      assign show_jdgm = false
     endif
   endif
 
@@ -41,7 +59,37 @@
       </div>
 
       <div class="vuffi-reviews__body">
-        {%- if section.settings.show_judgeme and review_product != blank -%}
+        {%- if card_count > 0 -%}
+          <ul class="vuffi-reviews__cards" role="list">
+            {%- for block in section.blocks -%}
+              {%- if block.type == 'review' -%}
+                <li class="vuffi-reviews__card vuffi-card" {{ block.shopify_attributes }}>
+                  <p class="vuffi-reviews__stars" role="img" aria-label="{{ block.settings.rating }} {{ section.settings.rating_label | escape }}">
+                    {%- for i in (1..5) -%}
+                      <svg class="{% if i > block.settings.rating %}is-off{% endif %}" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="m10 1.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>
+                    {%- endfor -%}
+                  </p>
+                  {%- if block.settings.text != blank -%}
+                    <blockquote class="vuffi-reviews__quote">
+                      <p>{{ block.settings.text | escape | newline_to_br }}</p>
+                    </blockquote>
+                  {%- endif -%}
+                  <p class="vuffi-reviews__meta">
+                    <span class="vuffi-reviews__name">{{ block.settings.name | escape }}</span>
+                    {%- if block.settings.date != blank -%}
+                      <span>{{ block.settings.date | escape }}</span>
+                    {%- endif -%}
+                  </p>
+                  {%- if block.settings.source != blank -%}
+                    <p class="vuffi-reviews__source">{{ block.settings.source | escape }}</p>
+                  {%- endif -%}
+                </li>
+              {%- endif -%}
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+
+        {%- if show_jdgm -%}
           {%- liquid
             assign has_legacy = false
             if review_product.metafields.judgeme.widget.size > 20
@@ -132,6 +180,85 @@
     margin-top: 32px;
   }
 
+  /* Review cards: one column on phones, two from 750px */
+  .vuffi-reviews__cards {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    margin: 0;
+    padding: 32px 0 0;
+    list-style: none;
+  }
+
+  .vuffi-reviews__card {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin: 0;
+    padding: 24px;
+  }
+
+  .vuffi-reviews__stars {
+    display: flex;
+    gap: 3px;
+    margin: 0;
+    color: var(--vuffi-accent);
+  }
+
+  .vuffi-reviews__stars svg {
+    width: 17px;
+    height: 17px;
+    fill: currentColor;
+  }
+
+  .vuffi-reviews__stars svg.is-off {
+    opacity: 0.22;
+  }
+
+  .vuffi-reviews__quote {
+    flex: 1;
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  .vuffi-reviews__quote p {
+    margin: 0;
+  }
+
+  .vuffi-reviews__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    margin: 0;
+    font-size: 14px;
+  }
+
+  .vuffi-reviews__name {
+    font-weight: 600;
+  }
+
+  .vuffi-reviews__meta span + span,
+  .vuffi-reviews__source {
+    opacity: 0.68;
+  }
+
+  .vuffi-reviews__source {
+    margin: -8px 0 0;
+    font-size: 13px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .vuffi-reviews__cards {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .vuffi-reviews__card {
+      padding: 28px;
+    }
+  }
+
   /* Only in the theme editor, when the section is hidden from the store */
   .vuffi-reviews__editor-note {
     margin: 0 auto 32px;
@@ -152,7 +279,7 @@
   "settings": [
     {
       "type": "paragraph",
-      "content": "Shows Judge.me reviews for the product on this page. Turn on Judge.me in Theme settings > App embeds. Only real customer reviews."
+      "content": "Shows review cards added below, then Judge.me reviews for the product on this page. Turn on Judge.me in Theme settings > App embeds. Every card says where the review comes from."
     },
     {
       "type": "inline_richtext",
@@ -183,7 +310,14 @@
       "type": "checkbox",
       "id": "show_judgeme",
       "label": "Show the Judge.me review widget",
-      "default": true
+      "default": true,
+      "info": "While there are review cards, the widget waits for its first Judge.me review."
+    },
+    {
+      "type": "text",
+      "id": "rating_label",
+      "label": "Star rating label for screen readers",
+      "default": "out of 5 stars"
     },
     {
       "type": "product",
@@ -220,6 +354,45 @@
   "blocks": [
     {
       "type": "@app"
+    },
+    {
+      "type": "review",
+      "name": "Review card",
+      "settings": [
+        {
+          "type": "range",
+          "id": "rating",
+          "label": "Stars",
+          "min": 1,
+          "max": 5,
+          "step": 1,
+          "default": 5
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Review",
+          "info": "Paste it as the customer wrote it."
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Name",
+          "default": "Anonymous"
+        },
+        {
+          "type": "text",
+          "id": "date",
+          "label": "Date"
+        },
+        {
+          "type": "text",
+          "id": "source",
+          "label": "Where it comes from",
+          "default": "Bought the same formula at another store",
+          "info": "Shown under the review. Keep it accurate."
+        }
+      ]
     }
   ],
   "presets": [
