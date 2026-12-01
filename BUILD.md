@@ -211,3 +211,4 @@ Status: todo, built, PR open, merged.
 - Product benefit icons: medshield, treat, kneejoint on a pale lime disc. PR #8.
 - Luxury gradient on every primary button and the cart checkout button, hero excluded (vuffi-base.css). PR #8.
 - Black Friday Extended: 15% off everything until Dec 4 11:59 pm ET. Shopify discount set to 15.01% so theme prices match checkout ($33.99 / $67.98 one time, $28.89 / $57.78 first subscription box). Old 25% first box and 10% one time discounts deactivated. PR #9.
+- Nov 29, 9:50 pm: 35% off via compare at prices. 1 jar $33.99 (compare at $52.29), 2 jars $67.98 (compare at $104.58). 15% automatic sale discount deactivated. Subscribe stays 15% off the plan: $28.89 / $57.78 every box (Loop two step pricing still to set). Theme reads compare at for the crossed out price and stickers. PR #10.
